@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02 07:08",
+ "updated": "2026-12-02 19:41",
  "thresholds": {
   "drawdown": {
    "green": -10,
@@ -82,7 +82,7 @@
   "vix": {
    "id": "vix",
    "label": "VIX 恐慌指數",
-   "value": 19.3,
+   "value": 19.6,
    "unit": "",
    "light": "yellow",
    "detail": "≥25 恐慌加碼；<15 市場過度樂觀",
@@ -100,10 +100,10 @@
   "usdtwd": {
    "id": "usdtwd",
    "label": "美元/台幣",
-   "value": 32.924,
+   "value": 32.974,
    "unit": "",
    "light": "red",
-   "detail": "一年均價 31.84（+3.4%）・台幣強時買美股較划算",
+   "detail": "一年均價 31.84（+3.6%）・台幣強時買美股較划算",
    "source": "Yahoo Finance TWD=X"
   }
  },
@@ -113,14 +113,14 @@
    "name": "台股大盤",
    "ticker": "^TWII",
    "market": "TW",
-   "price": 41119.55,
-   "date": "2026-11-30",
-   "change": 4.61,
+   "price": 41252.01,
+   "date": "2026-12-02",
+   "change": -0.69,
    "items": [
     {
      "id": "drawdown",
      "label": "距高點回撤",
-     "value": -17.5,
+     "value": -17.2,
      "unit": "%",
      "light": "green",
      "note": "小幅加碼區",
@@ -132,12 +132,12 @@
      "value": 3.6,
      "unit": "%",
      "light": "yellow",
-     "detail": "240MA 39,705.57"
+     "detail": "240MA 39,819.88"
     },
     {
      "id": "rsi",
      "label": "RSI(14)",
-     "value": 48.3,
+     "value": 48.7,
      "unit": "",
      "light": "yellow",
      "detail": "短線參考"
@@ -145,15 +145,13 @@
     {
      "id": "kd",
      "label": "KD",
-     "value": 62.7,
+     "value": 74.5,
      "unit": "",
      "light": "yellow",
-     "detail": "K 62.7 / D 45.2・短線參考"
+     "detail": "K 74.5 / D 60.8・短線參考"
     }
    ],
    "spark": [
-    45070.94,
-    43502.78,
     44704.44,
     43225.54,
     43149.46,
@@ -271,7 +269,9 @@
     38195.43,
     39151.81,
     39308.08,
-    41119.55
+    41119.55,
+    41540.04,
+    41252.01
    ],
    "macro": [
     "ndc",
@@ -287,14 +287,14 @@
    "name": "0050 ETF",
    "ticker": "0050.TW",
    "market": "TW",
-   "price": 96.9,
-   "date": "2026-11-30",
-   "change": 4.87,
+   "price": 97.3,
+   "date": "2026-12-02",
+   "change": -0.61,
    "items": [
     {
      "id": "drawdown",
      "label": "距高點回撤",
-     "value": -16.8,
+     "value": -16.5,
      "unit": "%",
      "light": "green",
      "note": "小幅加碼區",
@@ -303,15 +303,15 @@
     {
      "id": "bias240",
      "label": "年線乖離",
-     "value": 5.9,
+     "value": 6.0,
      "unit": "%",
      "light": "yellow",
-     "detail": "240MA 91.47"
+     "detail": "240MA 91.78"
     },
     {
      "id": "rsi",
      "label": "RSI(14)",
-     "value": 49.1,
+     "value": 49.6,
      "unit": "",
      "light": "yellow",
      "detail": "短線參考"
@@ -319,15 +319,13 @@
     {
      "id": "kd",
      "label": "KD",
-     "value": 64.5,
+     "value": 75.8,
      "unit": "",
      "light": "yellow",
-     "detail": "K 64.5 / D 47.9・短線參考"
+     "detail": "K 75.8 / D 62.7・短線參考"
     }
    ],
    "spark": [
-    100.34,
-    102.87,
     99.64,
     99.25,
     101.33,
@@ -445,7 +443,9 @@
     90.3,
     92.85,
     92.4,
-    96.9
+    96.9,
+    97.9,
+    97.3
    ],
    "macro": [
     "ndc",
