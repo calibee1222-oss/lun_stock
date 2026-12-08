@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08 10:52",
+ "updated": "2026-12-08 23:54",
  "thresholds": {
   "drawdown": {
    "green": -10,
@@ -82,7 +82,7 @@
   "vix": {
    "id": "vix",
    "label": "VIX 恐慌指數",
-   "value": 23.3,
+   "value": 22.7,
    "unit": "",
    "light": "yellow",
    "detail": "≥25 恐慌加碼；<15 市場過度樂觀",
@@ -91,7 +91,7 @@
   "us10y": {
    "id": "us10y",
    "label": "美債 10 年殖利率",
-   "value": 5.0,
+   "value": 4.99,
    "unit": "%",
    "light": "red",
    "detail": "利率越高，股票估值壓力越大",
@@ -100,7 +100,7 @@
   "usdtwd": {
    "id": "usdtwd",
    "label": "美元/台幣",
-   "value": 32.958,
+   "value": 32.953,
    "unit": "",
    "light": "red",
    "detail": "一年均價 31.87（+3.4%）・台幣強時買美股較划算",
@@ -113,14 +113,14 @@
    "name": "台股大盤",
    "ticker": "^TWII",
    "market": "TW",
-   "price": 39055.86,
+   "price": 38976.81,
    "date": "2026-12-08",
-   "change": 0.44,
+   "change": 0.23,
    "items": [
     {
      "id": "drawdown",
      "label": "距高點回撤",
-     "value": -21.6,
+     "value": -21.8,
      "unit": "%",
      "light": "green",
      "note": "中度加碼區",
@@ -129,15 +129,15 @@
     {
      "id": "bias240",
      "label": "年線乖離",
-     "value": -2.4,
+     "value": -2.6,
      "unit": "%",
      "light": "green",
-     "detail": "240MA 40,022.73"
+     "detail": "240MA 40,022.40"
     },
     {
      "id": "rsi",
      "label": "RSI(14)",
-     "value": 42.2,
+     "value": 41.9,
      "unit": "",
      "light": "yellow",
      "detail": "短線參考"
@@ -145,10 +145,10 @@
     {
      "id": "kd",
      "label": "KD",
-     "value": 48.7,
+     "value": 48.1,
      "unit": "",
      "light": "yellow",
-     "detail": "K 48.7 / D 61.8・短線參考"
+     "detail": "K 48.1 / D 61.6・短線參考"
     }
    ],
    "spark": [
@@ -271,7 +271,7 @@
     42043.09,
     40963.46,
     38886.28,
-    39055.86
+    38976.81
    ],
    "macro": [
     "ndc",
@@ -287,14 +287,14 @@
    "name": "0050 ETF",
    "ticker": "0050.TW",
    "market": "TW",
-   "price": 91.7,
+   "price": 91.3,
    "date": "2026-12-08",
-   "change": 0.05,
+   "change": -0.38,
    "items": [
     {
      "id": "drawdown",
      "label": "距高點回撤",
-     "value": -21.3,
+     "value": -21.6,
      "unit": "%",
      "light": "green",
      "note": "中度加碼區",
@@ -303,7 +303,7 @@
     {
      "id": "bias240",
      "label": "年線乖離",
-     "value": -0.7,
+     "value": -1.1,
      "unit": "%",
      "light": "green",
      "detail": "240MA 92.32"
@@ -311,7 +311,7 @@
     {
      "id": "rsi",
      "label": "RSI(14)",
-     "value": 42.5,
+     "value": 42.0,
      "unit": "",
      "light": "yellow",
      "detail": "短線參考"
@@ -319,10 +319,10 @@
     {
      "id": "kd",
      "label": "KD",
-     "value": 49.3,
+     "value": 48.0,
      "unit": "",
      "light": "yellow",
-     "detail": "K 49.3 / D 63.1・短線參考"
+     "detail": "K 48.0 / D 62.7・短線參考"
     }
    ],
    "spark": [
@@ -445,7 +445,7 @@
     99.2,
     96.4,
     91.65,
-    91.7
+    91.3
    ],
    "macro": [
     "ndc",
@@ -461,14 +461,14 @@
    "name": "費半 SOX",
    "ticker": "^SOX",
    "market": "US",
-   "price": 8991.85,
-   "date": "2026-12-07",
-   "change": -3.96,
+   "price": 8956.37,
+   "date": "2026-12-08",
+   "change": -0.39,
    "items": [
     {
      "id": "drawdown",
      "label": "距高點回撤",
-     "value": -38.6,
+     "value": -38.8,
      "unit": "%",
      "light": "green",
      "note": "大幅加碼區",
@@ -477,15 +477,15 @@
     {
      "id": "bias240",
      "label": "年線乖離",
-     "value": -14.0,
+     "value": -14.4,
      "unit": "%",
      "light": "green",
-     "detail": "240MA 10,453.40"
+     "detail": "240MA 10,460.78"
     },
     {
      "id": "rsi",
      "label": "RSI(14)",
-     "value": 41.8,
+     "value": 41.6,
      "unit": "",
      "light": "yellow",
      "detail": "短線參考"
@@ -493,14 +493,13 @@
     {
      "id": "kd",
      "label": "KD",
-     "value": 62.1,
+     "value": 55.4,
      "unit": "",
      "light": "yellow",
-     "detail": "K 62.1 / D 62.9・短線參考"
+     "detail": "K 55.4 / D 60.4・短線參考"
     }
    ],
    "spark": [
-    13477.07,
     14341.78,
     14634.72,
     13482.51,
@@ -619,7 +618,8 @@
     9626.8,
     10002.29,
     9362.48,
-    8991.85
+    8991.85,
+    8956.37
    ],
    "macro": [
     "us_pe",
@@ -636,14 +636,14 @@
    "name": "那斯達克100",
    "ticker": "^NDX",
    "market": "US",
-   "price": 26454.18,
-   "date": "2026-12-07",
-   "change": -1.64,
+   "price": 26566.47,
+   "date": "2026-12-08",
+   "change": 0.42,
    "items": [
     {
      "id": "drawdown",
      "label": "距高點回撤",
-     "value": -15.3,
+     "value": -14.9,
      "unit": "%",
      "light": "green",
      "note": "小幅加碼區",
@@ -652,15 +652,15 @@
     {
      "id": "bias240",
      "label": "年線乖離",
-     "value": -4.5,
+     "value": -4.1,
      "unit": "%",
      "light": "green",
-     "detail": "240MA 27,703.13"
+     "detail": "240MA 27,707.21"
     },
     {
      "id": "rsi",
      "label": "RSI(14)",
-     "value": 42.4,
+     "value": 43.3,
      "unit": "",
      "light": "yellow",
      "detail": "短線參考"
@@ -668,14 +668,13 @@
     {
      "id": "kd",
      "label": "KD",
-     "value": 69.0,
+     "value": 65.1,
      "unit": "",
      "light": "yellow",
-     "detail": "K 69.0 / D 68.9・短線參考"
+     "detail": "K 65.1 / D 67.6・短線參考"
     }
    ],
    "spark": [
-    29670.95,
     30406.19,
     30347.08,
     29347.27,
@@ -794,7 +793,8 @@
     27367.56,
     27610.99,
     26895.39,
-    26454.18
+    26454.18,
+    26566.47
    ],
    "macro": [
     "us_pe",
@@ -811,9 +811,9 @@
    "name": "標普 SPY",
    "ticker": "SPY",
    "market": "US",
-   "price": 721.14,
-   "date": "2026-12-07",
-   "change": -0.95,
+   "price": 721.3,
+   "date": "2026-12-08",
+   "change": 0.02,
    "items": [
     {
      "id": "drawdown",
@@ -830,12 +830,12 @@
      "value": -0.5,
      "unit": "%",
      "light": "green",
-     "detail": "240MA 724.44"
+     "detail": "240MA 724.60"
     },
     {
      "id": "rsi",
      "label": "RSI(14)",
-     "value": 42.0,
+     "value": 42.1,
      "unit": "",
      "light": "yellow",
      "detail": "短線參考"
@@ -843,14 +843,13 @@
     {
      "id": "kd",
      "label": "KD",
-     "value": 72.3,
+     "value": 67.0,
      "unit": "",
      "light": "yellow",
-     "detail": "K 72.3 / D 72.6・短線參考"
+     "detail": "K 67.0 / D 70.7・短線參考"
     }
    ],
    "spark": [
-    737.23,
     744.89,
     742.55,
     731.76,
@@ -969,7 +968,8 @@
     738.86,
     739.18,
     728.08,
-    721.14
+    721.14,
+    721.3
    ],
    "macro": [
     "us_pe",
