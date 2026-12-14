@@ -1,0 +1,22 @@
+name: 決策引擎測試（暫時）
+on:
+  push:
+    branches: [decision-test]
+permissions:
+  contents: write
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: pip install -r requirements.txt
+      - run: python decision.py 2>&1 | tee docs/test_run.log
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add docs/
+          git commit -m "test output [skip ci]" || true
+          git push

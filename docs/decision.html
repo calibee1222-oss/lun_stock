@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111418">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>台股 13:00 加碼決策</title>
+<style>
+:root{
+  --bg:#f4f5f7; --card:#ffffff; --ink:#191919; --ink2:#666; --line:#e7e7e7; --axis:#c2c2c2;
+  --good:#0aac23; --warn:#fbb315; --crit:#dc3c3d; --na:#b4b4b4;
+  --s1:#257de0; --s2:#9a9a9a; --ring:rgba(11,11,11,.08);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0f1114; --card:#191919; --ink:#efefef; --ink2:#9c9c9c; --line:#303030; --axis:#474747;
+    --s1:#338ced; --s2:#6f6f6f; --ring:rgba(255,255,255,.08); color-scheme:dark; }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding:16px 14px calc(40px + env(safe-area-inset-bottom))}
+header{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 12px;margin:4px 2px 14px}
+h1{font-size:20px;margin:0;letter-spacing:.5px}
+.sub{color:var(--ink2);font-size:13px}
+a{color:var(--s1)}
+.card{background:var(--card);border-radius:16px;box-shadow:0 0 0 1px var(--ring);padding:16px}
+.grid{display:grid;gap:12px}
+h2{font-size:15px;margin:22px 4px 10px;color:var(--ink2);font-weight:600;letter-spacing:.5px}
+
+/* hero */
+.hero{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center}
+.bulb{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;color:#fff;
+  box-shadow:0 0 0 6px color-mix(in srgb,currentColor 0%,transparent),0 0 32px -4px var(--glow)}
+.bulb.green{background:var(--good);--glow:var(--good)} .bulb.yellow{background:var(--warn);color:#0b0b0b;--glow:var(--warn)}
+.bulb.red{background:var(--crit);--glow:var(--crit)}
+.verdict{font-size:28px;font-weight:800;line-height:1.2}
+.action{margin-top:4px;font-size:15px}
+.reasons{margin-top:6px;color:var(--ink2);font-size:13px}
+.scale{grid-column:1/-1;margin-top:4px}
+.scale .bar{position:relative;height:10px;border-radius:5px;background:linear-gradient(90deg,var(--crit) 0 35%,var(--warn) 35% 67.5%,var(--good) 67.5% 100%);opacity:.9}
+.scale .mk{position:absolute;top:-5px;width:4px;height:20px;border-radius:2px;background:var(--ink);box-shadow:0 0 0 2px var(--card);transform:translateX(-2px)}
+.scale .ticks{display:flex;justify-content:space-between;font-size:11px;color:var(--ink2);margin-top:4px;position:relative;height:16px}
+.scale .ticks span{position:absolute;transform:translateX(-50%)}
+.total{font-variant-numeric:tabular-nums;font-weight:700}
+.brake{display:inline-flex;gap:6px;align-items:center;margin-top:8px;padding:4px 10px;border-radius:999px;font-size:12.5px;background:color-mix(in srgb,var(--crit) 14%,transparent)}
+.brake.off{background:color-mix(in srgb,var(--good) 12%,transparent)}
+
+/* groups */
+.groups{grid-template-columns:repeat(4,1fr)}
+@media (max-width:720px){.groups{grid-template-columns:repeat(2,1fr)}}
+.g .gname{font-size:13px;color:var(--ink2)} .g .gscore{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
+.gbar{position:relative;height:6px;background:var(--line);border-radius:3px;margin-top:8px}
+.gbar i{position:absolute;top:0;bottom:0;border-radius:3px}
+.gbar b{position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:var(--axis)}
+
+/* lights */
+.lt{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;white-space:nowrap;color:var(--ink)}
+.lt::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--na);flex:none}
+.lt.green::before{background:var(--good)} .lt.yellow::before{background:var(--warn)} .lt.red::before{background:var(--crit)}
+
+/* indicator rows */
+.sec{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:12px}
+.list{padding:6px 0}
+.list .head{display:flex;justify-content:space-between;align-items:center;padding:8px 16px 6px}
+.list .head b{font-size:15px}
+details{border-top:1px solid var(--line)}
+summary{list-style:none;display:grid;grid-template-columns:62px 1fr auto;gap:10px;align-items:center;padding:10px 16px;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+.name{font-size:14px}
+.note{font-size:12px;color:var(--ink2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.val{text-align:right;font-variant-numeric:tabular-nums;font-weight:600;font-size:14px;white-space:nowrap}
+.pct{display:block;font-size:11px;color:var(--ink2);font-weight:500}
+.more{padding:0 16px 12px 88px;font-size:12.5px;color:var(--ink2)}
+.more div{margin-top:2px}
+.unscored summary{opacity:.9}
+
+/* index cards */
+.cards{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.ic .top{display:flex;justify-content:space-between;align-items:baseline}
+.ic .nm{font-weight:700} .ic .tk{font-size:11px;color:var(--ink2);margin-left:6px}
+.ic .px{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}
+.up{color:#d64545} .dn{color:#1a9a3a}  /* 台股習慣：紅漲綠跌 */
+.ic svg{width:100%;height:56px;display:block;margin:6px 0}
+.ic .kv{display:grid;grid-template-columns:1fr 1fr;gap:2px 10px;font-size:12.5px}
+.ic .kv span{color:var(--ink2)} .ic .kv b{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.legend{display:flex;gap:12px;font-size:11.5px;color:var(--ink2);margin-top:2px}
+.legend i{display:inline-block;width:14px;height:2px;vertical-align:middle;margin-right:4px}
+
+/* history chart */
+.chart{position:relative}
+.chart svg{width:100%;height:200px;display:block}
+.tip{position:absolute;pointer-events:none;background:var(--card);box-shadow:0 2px 12px rgba(0,0,0,.18),0 0 0 1px var(--ring);border-radius:8px;padding:6px 9px;font-size:12px;opacity:0;transition:opacity .1s;white-space:nowrap}
+.foot{margin-top:24px;font-size:12px;color:var(--ink2);line-height:1.7}
+.err{color:var(--crit)}
+.pill{display:inline-block;font-size:11px;padding:1px 7px;border-radius:999px;background:var(--line);color:var(--ink2);margin-left:6px;vertical-align:1px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>台股 13:00 加碼決策</h1>
+    <div class="sub" id="upd">載入中…</div>
+  </header>
+
+  <div class="card hero" id="hero"></div>
+
+  <h2>四大組分數 <span class="pill">組內先平均，避免同類指標重複計分</span></h2>
+  <div class="grid groups" id="groups"></div>
+
+  <h2>指標明細 <span class="pill">點一下看規則與資料來源</span></h2>
+  <div class="sec" id="sections"></div>
+
+  <h2>煞車與觀察（不計分）</h2>
+  <div class="sec" id="watch"></div>
+
+  <h2>指數位置 <span class="pill">每張卡片顯示該指數的價格位置分數</span></h2>
+  <div class="grid cards" id="cards"></div>
+
+  <h2>決策總分歷史</h2>
+  <div class="card chart" id="histwrap"><svg id="hist"></svg><div class="tip" id="tip"></div>
+    <div class="legend"><span><i style="background:var(--s1)"></i>總分</span><span>上方虛線 = 加碼門檻、下方虛線 = 暫停加碼門檻</span></div></div>
+
+  <div class="foot">
+    🟢 加碼：定期定額照扣＋子彈池分 3～4 批投入　🟡 定期定額照扣　🔴 暫停加碼：定期定額照扣，加碼預算轉入子彈池　🔴🔴 超級紅燈：定期定額減半<br>
+    分數規則：每項 −2～+2，組內平均後乘以組權重，總分 −100～+100。「百分位」= 目前數值落在該指標 10 年歷史的位置。<br>
+    此頁為個人整理的決策參考，不是投資建議。資料來源：Yahoo Finance、證交所、期交所、國發會、FRED。
+    <br><a href="./">← 舊版儀表板</a>
+  </div>
+</div>
+
+<script>
+const LT = {green:"加碼", yellow:"中性", red:"扣分", na:"無資料"};
+const GROUPS = {A:"A 價格位置", B:"B 情緒籌碼", C:"C 總經資金", D:"D 估值"};
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const num = (v, d=1) => v == null ? "—" : Number(v).toLocaleString("zh-TW", {maximumFractionDigits:d, minimumFractionDigits:0});
+const sign = (v, d=1) => v == null ? "—" : (v > 0 ? "+" : "") + num(v, d);
+const light = (l, txt) => `<span class="lt ${l||"na"}">${esc(txt ?? LT[l||"na"])}</span>`;
+
+function fmtVal(i){
+  if (i.value == null) return "—";
+  const signed = ["%","bp"].includes(i.unit) && i.id !== "pcr";
+  return (signed ? sign(i.value, i.unit==="bp"?0:2) : num(i.value, 2)) + (i.unit ? `<small> ${esc(i.unit)}</small>` : "");
+}
+
+function row(i){
+  const pct = i.pct != null ? `<span class="pct">百分位 ${i.pct}</span>` : (i.score!=null && i.scored ? `<span class="pct">${sign(i.score,0)} 分</span>` : "");
+  const st = i.scored ? (i.score==null ? "na" : i.light) : "na";
+  return `<details class="${i.scored?"":"unscored"}"><summary>
+    ${i.scored ? light(st) : light("na","觀察")}
+    <div><div class="name">${esc(i.label)}</div><div class="note">${esc(i.note)}</div></div>
+    <div class="val">${fmtVal(i)}${pct}</div></summary>
+    <div class="more"><div>📐 ${esc(i.rule)}</div>
+    ${i.date?`<div>📅 資料日期 ${esc(i.date)}</div>`:""}${i.source?`<div>🔗 ${esc(i.source)}</div>`:""}
+    ${i.scored && i.score!=null ? `<div>分數 ${sign(i.score,0)}${i.weight && i.weight!==1?`（權重 ${i.weight}）`:""}</div>`:""}</div></details>`;
+}
+
+function spark(c){
+  const p = c.spark||[], m = c.ma240_spark||[];
+  const all = p.concat(m).filter(v => v!=null);
+  if (all.length < 5) return "";
+  const lo = Math.min(...all), hi = Math.max(...all), W=300, H=56, n=p.length;
+  const pt = (arr) => arr.map((v,k) => v==null?null:`${(k/(n-1)*W).toFixed(1)},${(H-3-(v-lo)/(hi-lo||1)*(H-6)).toFixed(1)}`)
+                       .filter(Boolean).join(" ");
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="${esc(c.name)} 近一年價格與年線">
+    <polyline points="${pt(m)}" fill="none" stroke="var(--s2)" stroke-width="1.5" stroke-dasharray="4 3" vector-effect="non-scaling-stroke"/>
+    <polyline points="${pt(p)}" fill="none" stroke="var(--s1)" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>`;
+}
+
+function card(c){
+  if (c.error) return `<div class="card ic"><div class="nm">${esc(c.name)}</div><div class="err">資料抓取失敗</div></div>`;
+  const it = Object.fromEntries(c.items.map(x => [x.id, x]));
+  const cls = c.change > 0 ? "up" : c.change < 0 ? "dn" : "";
+  const kv = (k, lab) => it[k] ? `<span>${light(it[k].light, lab)}</span><b>${fmtVal(it[k]).replace(/<small>.*<\/small>/,"")}${it[k].unit==="%"?"%":""}${it[k].pct!=null?` <small style="color:var(--ink2)">P${it[k].pct}</small>`:""}</b>` : "";
+  return `<div class="card ic"><div class="top"><div><span class="nm">${esc(c.name)}</span><span class="tk">${esc(c.ticker)}</span></div>
+    ${light(c.light, c.touched480 ? "觸 2 年線" : {green:"位置偏低",yellow:"位置中性",red:"位置偏熱",na:"—"}[c.light])}</div>
+    <div><span class="px">${num(c.price,2)}</span> <span class="${cls}">${sign(c.change,2)}%</span> <span class="sub" style="font-size:11px">${esc(c.date)}</span></div>
+    ${spark(c)}
+    <div class="legend" style="margin:-2px 0 6px"><span><i style="background:var(--s1)"></i>收盤</span><span><i style="background:var(--s2)"></i>年線</span></div>
+    <div class="kv">${kv("bias240","年線乖離")}${kv("drawdown","距高點")}${kv("wrsi","週 RSI")}${kv("wkd","週 K")}${kv("ma480","距 2 年線")}</div></div>`;
+}
+
+function history(h){
+  const svg = $("hist"), tip = $("tip"), wrap = $("histwrap");
+  if (!h || h.length < 2){ svg.outerHTML = `<div class="sub" style="padding:30px 0;text-align:center">每天執行後會累積在這裡（目前 ${h?h.length:0} 筆）</div>`; return; }
+  const W = wrap.clientWidth - 32, H = 200, L = 34, R = 8, T = 10, B = 22;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  const x = k => L + k/(h.length-1)*(W-L-R), y = v => T + (100 - v)/200*(H-T-B);
+  let g = "";
+  for (const v of [-100,-50,0,50,100]) g += `<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end" font-size="10" fill="var(--ink2)">${v}</text>`;
+  const thr = (v,c) => `<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="${c}" stroke-dasharray="5 4" stroke-width="1.5"/>`;
+  g += thr(DATA.config.green, "var(--good)") + thr(DATA.config.red, "var(--crit)");
+  g += `<polyline fill="none" stroke="var(--s1)" stroke-width="2" stroke-linejoin="round" points="${h.map((p,k)=>`${x(k)},${y(p.total)}`).join(" ")}"/>`;
+  const last = h.length-1;
+  g += `<circle cx="${x(last)}" cy="${y(h[last].total)}" r="4" fill="var(--s1)" stroke="var(--card)" stroke-width="2"/>`;
+  g += `<text x="${L}" y="${H-6}" font-size="10" fill="var(--ink2)">${h[0].date}</text><text x="${W-R}" y="${H-6}" font-size="10" fill="var(--ink2)" text-anchor="end">${h[last].date}</text>`;
+  g += `<line id="cx" y1="${T}" y2="${H-B}" stroke="var(--axis)" opacity="0"/><circle id="cd" r="4" fill="var(--s1)" stroke="var(--card)" stroke-width="2" opacity="0"/>`;
+  svg.innerHTML = g;
+  const cx = svg.querySelector("#cx"), cd = svg.querySelector("#cd");
+  const move = e => {
+    const r = svg.getBoundingClientRect(), px = (e.touches?e.touches[0].clientX:e.clientX) - r.left;
+    const k = Math.max(0, Math.min(last, Math.round((px - L)/(W-L-R)*last))), p = h[k];
+    cx.setAttribute("x1", x(k)); cx.setAttribute("x2", x(k)); cx.setAttribute("opacity", 1);
+    cd.setAttribute("cx", x(k)); cd.setAttribute("cy", y(p.total)); cd.setAttribute("opacity", 1);
+    tip.innerHTML = `<b>${p.date}</b> ${light(p.light, p.title)}<br>總分 <b>${sign(p.total)}</b>　A ${sign(p.A,2)}　B ${sign(p.B,2)}　C ${sign(p.C,2)}　D ${sign(p.D,2)}`;
+    tip.style.opacity = 1;
+    const tx = Math.min(Math.max(x(k) + 16 - tip.offsetWidth/2, 4), wrap.clientWidth - tip.offsetWidth - 4);
+    tip.style.left = tx + "px"; tip.style.top = (y(p.total) - 52) + "px";
+  };
+  const out = () => { tip.style.opacity = 0; cx.setAttribute("opacity",0); cd.setAttribute("opacity",0); };
+  svg.addEventListener("pointermove", move); svg.addEventListener("pointerleave", out);
+  svg.addEventListener("touchmove", move, {passive:true}); svg.addEventListener("touchend", out);
+}
+
+let DATA;
+fetch("decision.json?t=" + Date.now()).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => {
+  DATA = d;
+  const v = d.verdict;
+  $("upd").textContent = `更新 ${d.updated}（台北時間）・決策標的 ${d.target}`;
+  const pos = (Math.max(-100, Math.min(100, v.total)) + 100) / 2;
+  const tick = (val, lab) => `<span style="left:${(val+100)/2}%">${lab}</span>`;
+  const b = d.brake;
+  $("hero").innerHTML = `
+    <div class="bulb ${v.light}" style="flex-direction:column;line-height:1.1;text-align:center"><span style="font-size:11px;font-weight:500;opacity:.85">總分</span><span style="font-size:22px">${sign(v.total,0)}</span></div>
+    <div><div class="verdict">${esc(v.title)}</div><div class="action">${esc(v.action)}</div>
+      ${v.reasons.length?`<div class="reasons">原因：${v.reasons.map(esc).join("；")}</div>`:""}
+      <div class="brake ${b.on?"":"off"}">${b.on?"🛑 煞車啟動":"✅ 煞車未啟動"}：信用利差 ${b.value==null?"—":b.value+"%"}${b.jump!=null?`（20 日 ${sign(b.jump,2)}）`:""}</div></div>
+    <div class="scale"><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px"><span>決策總分</span><span class="total">${sign(v.total)}</span></div>
+      <div class="bar"><div class="mk" style="left:${pos}%"></div></div>
+      <div class="ticks">${tick(-100,"-100")}${tick(d.config.red,"暫停 "+d.config.red)}${tick(0,"0")}${tick(d.config.green,"加碼 +"+d.config.green)}${tick(100,"+100")}</div></div>`;
+
+  $("groups").innerHTML = Object.entries(d.groups).map(([k,g]) => {
+    const s = g.score, w = s==null?0:Math.abs(s)/2*50, left = s==null?50:(s>=0?50:50-w);
+    const col = {green:"var(--good)",yellow:"var(--warn)",red:"var(--crit)",na:"var(--na)"}[g.light];
+    return `<div class="card g"><div class="gname">${GROUPS[k]}・${g.weight}%</div>
+      <div style="display:flex;justify-content:space-between;align-items:center"><span class="gscore">${s==null?"—":sign(s,2)}</span>${light(g.light)}</div>
+      <div class="gbar"><b></b><i style="left:${left}%;width:${w}%;background:${col}"></i></div>
+      <div class="sub" style="font-size:11.5px;margin-top:6px">${g.n}/${g.total} 項有資料</div></div>`;
+  }).join("");
+
+  $("sections").innerHTML = Object.keys(GROUPS).map(k => {
+    const items = d.indicators.filter(i => i.group === k);
+    return `<div class="card list"><div class="head"><b>${GROUPS[k]}</b>${light(d.groups[k].light)}</div>${items.map(row).join("")}</div>`;
+  }).join("");
+
+  const brakeItem = {id:"hy",label:b.label,value:b.value,unit:"%",pct:b.pct,note:b.note,rule:b.rule,date:b.date,source:b.source,scored:false};
+  $("watch").innerHTML = `<div class="card list"><div class="head"><b>🛑 煞車</b>${light(b.on?"red":(b.light==="na"?"na":"green"), b.on?"啟動":b.light==="na"?"無資料":"未啟動")}</div>${row(brakeItem)}</div>
+    <div class="card list"><div class="head"><b>👁 觀察</b></div>${d.watch.map(row).join("")}</div>`;
+
+  $("cards").innerHTML = d.cards.map(card).join("");
+  history(d.history);
+  addEventListener("resize", () => { if (d.history && d.history.length > 1) { $("histwrap").querySelector("svg") && history(d.history); } });
+}).catch(e => { $("upd").innerHTML = `<span class="err">讀取 decision.json 失敗（${esc(e.message)}），等下一次排程執行後再看</span>`; });
+</script>
+</body>
+</html>

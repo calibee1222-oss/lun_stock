@@ -6,6 +6,7 @@ import pandas as pd
 import yfinance as yf
 
 import build_dashboard
+import decision
 
 TICKERS = {
     "台股大盤": "^TWII",
@@ -111,6 +112,25 @@ def main():
     by_ticker = {i["ticker"]: i for i in dash["indices"]}
 
     report = []
+    # 0. v2 決策引擎（四大組＋百分位＋煞車）
+    dec = None
+    try:
+        dec = decision.build()
+        v = dec["verdict"]
+        emo = {"green": "🟢", "yellow": "🟡", "red": "🔴"}[v["light"]]
+        g = dec["groups"]
+        lines = [f"{emo}【今日決策】{v['title']}（總分 {v['total']:+.0f}）", f"  → {v['action']}"]
+        lines += [f"  {g[k]['light_emoji']} {k} {g[k]['name']} {g[k]['score'] if g[k]['score'] is not None else '—'}"
+                  for k in "ABCD"]
+        if dec["brake"]["on"]:
+            lines.append("  🛑 煞車：信用利差急升，改為分批")
+        lines.append(f"  詳細：{decision.PAGE_URL}\n")
+        report.append("\n".join(lines))
+        hour = decision.dt.datetime.now(decision.TW_TZ).hour
+        if 11 <= hour < 14:
+            decision.push_ntfy(dec)
+    except Exception as e:
+        print(f"決策引擎失敗: {e}")
     any_touch = False
     greens = []
 
@@ -167,7 +187,9 @@ def main():
         print("缺少 Gmail 機密環境變數，略過發信。")
         return
 
-    if greens:
+    if dec:
+        subject = f"【{dec['verdict']['title']}】台股決策總分 {dec['verdict']['total']:+.0f}"
+    elif greens:
         subject = f"【🟢加碼訊號】{'、'.join(greens)}"
     elif any_touch:
         subject = "【股市均線警報⚠️】觸碰重要均線提醒！"

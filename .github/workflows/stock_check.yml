@@ -2,8 +2,8 @@ name: Stock Monitor Alert
 
 on:
   schedule:
-    # 台灣 12:45 (UTC 04:45)：台股 13:30 收盤前，預留 GitHub 排程延遲
-    - cron: '45 4 * * 1-5'
+    # 台灣 12:30 (UTC 04:30)：13:00 前出決策，預留 GitHub 排程延遲（常晚 10～30 分）
+    - cron: '30 4 * * 1-5'
     # 台灣 21:00 (UTC 13:00)：美股開盤前，用前一晚收盤價判斷
     - cron: '0 13 * * 1-5'
   workflow_dispatch:
@@ -14,6 +14,7 @@ permissions:
 jobs:
   check-market:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - name: 下載專案程式碼
         uses: actions/checkout@v4
@@ -31,14 +32,14 @@ jobs:
           GMAIL_USER: ${{ secrets.GMAIL_USER }}
           GMAIL_PASS: ${{ secrets.GMAIL_PASS }}
           RECEIVER_EMAIL: ${{ secrets.RECEIVER_EMAIL }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
         run: python main.py
 
       - name: 更新儀表板資料
         if: always()
         run: |
-          [ -f docs/data.json ] || exit 0
-          git config user.name "github-actions[bot]"
+                    git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add docs/data.json
+          git add docs/
           git diff --cached --quiet || git commit -m "更新儀表板資料 $(TZ=Asia/Taipei date '+%Y-%m-%d %H:%M')"
           git pull --rebase --autostash && git push
