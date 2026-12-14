@@ -368,8 +368,8 @@ def fetch_foreign_futures():
         for row in rows:
             vals = " ".join(str(v) for v in row.values())
             if "臺股期貨" in vals and "外資" in vals:
-                log("期交所外資期貨欄位：" + str(row)[:500])
-                k = next((x for x in row if "未平倉" in x and "淨" in x and "口" in x and "金額" not in x), None)
+                k = next((x for x in row if ("未平倉" in x and "淨" in x and "口" in x and "金額" not in x)
+                          or x == "OpenInterest(Net)"), None)
                 dk = col(row, "日期") or col(row, "Date")
                 v = to_num(row[k]) if k else None
                 if isnum(v) and abs(v) < 300000:
@@ -456,7 +456,6 @@ def fetch_pcr():
         dk = col(rows[0], "Date") or col(rows[0], "日期")
         rows = sorted(rows, key=lambda r_: str(r_.get(dk, "")))
         row = rows[-1]
-        log("期交所 P/C 欄位：" + str(row)[:400])
         k = (col(row, "未平倉", "比率") or col(row, "OpenInterest", "Ratio") or col(row, "OI", "Ratio"))
         if k:
             return row.get(dk, ""), to_num(row[k]), "期交所 OpenAPI"
@@ -654,6 +653,8 @@ def fred(series_id):
 
 def brake_hy():
     try:
+        if os.environ.get("USE_FRED") != "1":  # GitHub 伺服器連 FRED 常逾時，預設用 HYG/IEF
+            raise RuntimeError("略過 FRED")
         s = fred("BAMLH0A0HYM2")
         v = float(s.iloc[-1])
         jump = v - float(s.iloc[-21:].min())
@@ -665,17 +666,18 @@ def brake_hy():
                 "rule": "20 日內急升 ≥1.5 個百分點 → 金融壓力仍在惡化，綠燈改為分批，避免接刀",
                 "note": f"20 日內上升 {jump:+.2f}", "source": "FRED BAMLH0A0HYM2"}
     except Exception as e:
-        log(f"信用利差 FRED 失敗，改用 HYG/IEF 備援: {e}")
+        if os.environ.get("USE_FRED") == "1":
+            log(f"信用利差 FRED 失敗，改用 HYG/IEF: {e}")
     try:
         hyg, ief = yhist("HYG")["Close"], yhist("IEF")["Close"]
         ratio = pd.concat([hyg, ief], axis=1, keys=["h", "i"], sort=True).ffill().dropna()
         ratio = ratio["h"] / ratio["i"]
         drop = (float(ratio.iloc[-1]) / float(ratio.iloc[-21:].max()) - 1) * 100
         on = drop <= -4
-        return {"id": "hy", "label": "高收益債 vs 公債（HYG/IEF 備援）", "value": rnd(drop, 2), "unit": "%",
+        return {"id": "hy", "label": "高收益債 vs 公債（HYG/IEF）", "value": rnd(drop, 2), "unit": "%",
                 "pct": None, "on": on, "jump": None, "date": str(ratio.index[-1].date()),
                 "light": "red" if on else "green",
-                "rule": "FRED 抓不到時的備援：HYG/IEF 比值 20 日內跌 ≥4% 視同信用利差急升",
+                "rule": "高收益債 ETF 相對公債 20 日內跌 ≥4%（≈ 信用利差急升）→ 金融壓力仍在惡化，綠燈改為分批，避免接刀",
                 "note": f"距 20 日高點 {drop:+.2f}%", "source": "Yahoo HYG / IEF"}
     except Exception as e:
         log(f"[失敗] 信用利差備援: {e}")
@@ -685,13 +687,15 @@ def brake_hy():
 
 def obs_curve():
     try:
-        s = fred("T10Y2Y")
+        t10, t2 = yhist("^TNX")["Close"], yhist("2YY=F")["Close"]
+        df = pd.concat([t10, t2], axis=1, keys=["a", "b"], sort=True).ffill().dropna()
+        s = df["a"] - df["b"]
         v = float(s.iloc[-1])
         was_neg = (s.iloc[-130:] < 0).any()
         note = "近半年由負轉正，留意（Gemini：不直接扣分）" if v > 0 and was_neg else (
             "倒掛中" if v < 0 else "正常")
         return ind("curve", "W", "美債 10Y-2Y 利差", rnd(v, 2), "%", None, None,
-                   "只觀察：解除倒掛常在降息初期，不一定立刻崩", note, s.index[-1], "FRED T10Y2Y",
+                   "只觀察：解除倒掛常在降息初期，不一定立刻崩", note, s.index[-1].date(), "Yahoo ^TNX − 2YY=F",
                    scored=False)
     except Exception as e:
         return failed("curve", "W", "美債 10Y-2Y 利差", e, scored=False)
