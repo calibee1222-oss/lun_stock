@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-14 19:52",
+ "updated": "2026-12-14 19:59",
  "target": "元大台灣50",
  "verdict": {
   "key": "yellow",
   "light": "yellow",
   "title": "定期定額",
   "action": "定期定額照扣，不額外加碼",
-  "total": 23.7,
+  "total": 22.2,
   "reasons": []
  },
  "groups": {
@@ -40,7 +40,7 @@
   "D": {
    "name": "估值",
    "weight": 10,
-   "score": 2.0,
+   "score": 1.7,
    "light": "green",
    "light_emoji": "🟢",
    "n": 2,
@@ -164,15 +164,15 @@
    "id": "foreign",
    "group": "B",
    "label": "外資動向（昨日）",
-   "value": -706516520.0,
+   "value": -91932.0,
    "unit": "口",
    "pct": null,
    "score": 0,
    "light": "yellow",
    "rule": "淨空單 >4.5 萬口『且』現貨賣超 >200 億才扣分",
-   "note": "期貨淨 -706,516,520 口；現貨 +249 億　空單大但現貨沒大賣，視為避險",
+   "note": "期貨淨 -91,932 口；現貨 +249 億　空單大但現貨沒大賣，視為避險",
    "date": "2026-12-14",
-   "source": "期交所 OpenAPI／證交所 BFI82U",
+   "source": "期交所 futContractsDateDown／證交所 BFI82U",
    "scored": true,
    "weight": 1.0
   },
@@ -196,7 +196,7 @@
    "id": "fx",
    "group": "C",
    "label": "匯率因子（美元強弱）",
-   "value": 1.19,
+   "value": 1.2,
    "unit": "%",
    "pct": 81.0,
    "score": 0,
@@ -234,8 +234,8 @@
    "score": -2,
    "light": "red",
    "rule": "反向指標：藍燈加碼、紅燈不追（每月公布，落後約 1 個月）",
-   "note": "2026-08 紅燈",
-   "date": "2026-08",
+   "note": "2026-09 紅燈",
+   "date": "2026-09",
    "source": "手動輸入（build_dashboard.py 的 MANUAL_NDC）",
    "scored": true,
    "weight": 1.0
@@ -244,13 +244,13 @@
    "id": "pb",
    "group": "D",
    "label": "上市股價淨值比（中位數）",
-   "value": 1.33,
+   "value": 1.32,
    "unit": "倍",
-   "pct": 0.0,
+   "pct": 5.0,
    "score": 2,
    "light": "green",
    "rule": "10 年百分位 ≤25 便宜、≥85 偏貴",
-   "note": "1084 檔・歷史 41 筆",
+   "note": "1085 檔・歷史 80 筆",
    "date": "2026-12-14",
    "source": "證交所 BWIBBU",
    "scored": true,
@@ -260,13 +260,13 @@
    "id": "pe",
    "group": "D",
    "label": "上市本益比（中位數）",
-   "value": 14.16,
+   "value": 14.08,
    "unit": "倍",
-   "pct": 0.0,
-   "score": 2,
+   "pct": 11.0,
+   "score": 1,
    "light": "green",
    "rule": "10 年百分位 ≤25 便宜、≥85 偏貴",
-   "note": "1084 檔・歷史 41 筆",
+   "note": "1085 檔・歷史 80 筆",
    "date": "2026-12-14",
    "source": "證交所 BWIBBU",
    "scored": true,
@@ -275,13 +275,17 @@
  ],
  "brake": {
   "id": "hy",
-  "label": "美國高收益債信用利差",
-  "value": null,
+  "label": "高收益債 vs 公債（HYG/IEF 備援）",
+  "value": -2.71,
+  "unit": "%",
+  "pct": null,
   "on": false,
-  "light": "na",
-  "note": "抓取失敗",
-  "rule": "",
-  "date": ""
+  "jump": null,
+  "date": "2026-12-11",
+  "light": "green",
+  "rule": "FRED 抓不到時的備援：HYG/IEF 比值 20 日內跌 ≥4% 視同信用利差急升",
+  "note": "距 20 日高點 -2.71%",
+  "source": "Yahoo HYG / IEF"
  },
  "watch": [
   {
@@ -3934,22 +3938,27 @@
   "red": -30
  },
  "log": [
+  "期交所外資期貨欄位：{'Date': '20261211', 'ContractCode': '臺股期貨', 'Item': '外資及陸資', 'TradingVolume(Long)': '100156', 'TradingValue(Long)(Thousands)': '749626628', 'TradingVolume(Short)': '96770', 'TradingValue(Short)(Thousands)': '724737435', 'TradingVolume(Net)': '3386', 'TradingValue(Net)(Thousands)': '24889193', 'OpenInterest(Long)': '11818', 'ContractValueofOpenInterest(Long)(Thousands)': '86440644', 'OpenInterest(Short)': '108471', 'ContractValueofOpenInterest(Short)(Thousands)': '792957164', 'OpenInterest(Net)'",
+  "期交所 OpenAPI 外資期貨欄位對不上，改用 CSV",
+  "期交所 P/C 欄位：{'Date': '20261211', 'PutVolume': '324847', 'CallVolume': '387129', 'PutCallVolumeRatio%': '83.91', 'PutOI': '62493', 'CallOI': '112104', 'PutCallOIRatio%': '55.75'}",
   "國發會自動抓取失敗，改用手動值: 403 Client Error: Forbidden for url: https://index.ndc.gov.tw/n/json/data/eco/indicators",
-  "估值歷史 41 筆（本次回補請求 45 次）",
-  "[失敗] 美債 10Y-2Y 利差: HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=30)",
-  "[失敗] 信用利差: HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=30)"
+  "估值歷史 80 筆（本次回補請求 45 次）",
+  "FRED T10Y2Y 第一次失敗，重試: HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=60)",
+  "[失敗] 美債 10Y-2Y 利差: HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=90)",
+  "FRED BAMLH0A0HYM2 第一次失敗，重試: HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=60)",
+  "信用利差 FRED 失敗，改用 HYG/IEF 備援: HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=90)"
  ],
  "history": [
   {
    "date": "2026-12-14",
-   "time": "19:52",
-   "total": 23.7,
+   "time": "19:59",
+   "total": 22.2,
    "light": "yellow",
    "title": "定期定額",
    "A": 1.0,
    "B": 0.5,
    "C": -0.67,
-   "D": 2.0
+   "D": 1.7
   }
  ]
 }
