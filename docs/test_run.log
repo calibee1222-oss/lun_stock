@@ -1,0 +1,12 @@
+/home/runner/work/lun_stock/lun_stock/decision.py:486: Pandas4Warning: Sorting by default when concatenating all DatetimeIndex is deprecated.  In the future, pandas will respect the default of `sort=False`. Specify `sort=True` or `sort=False` to silence this message. If you see this warnings when not directly calling concat, report a bug to pandas.
+  df = pd.concat([dxy, twd], axis=1, keys=["dxy", "twd"]).ffill().dropna()
+國發會自動抓取失敗，改用手動值: 403 Client Error: Forbidden for url: https://index.ndc.gov.tw/n/json/data/eco/indicators
+估值歷史 41 筆（本次回補請求 45 次）
+[失敗] 美債 10Y-2Y 利差: HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=30)
+[失敗] 信用利差: HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=30)
+
+=== 2026-12-14 19:52 結論：定期定額（總分 +23.7）→ 定期定額照扣，不額外加碼
+  A 價格位置 🟢 1.0（5/5 項有資料）
+  B 情緒籌碼 🟢 0.5（4/4 項有資料）
+  C 總經資金 🔴 -0.67（3/3 項有資料）
+  D 估值 🟢 2.0（2/2 項有資料）
