@@ -368,12 +368,14 @@ def fetch_foreign_futures():
         for row in rows:
             vals = " ".join(str(v) for v in row.values())
             if "臺股期貨" in vals and "外資" in vals:
-                k = (col(row, "未平倉", "淨額", "口數") or col(row, "OpenInterest", "Net", "Contract")
-                     or col(row, "未平倉", "淨額"))
+                log("期交所外資期貨欄位：" + str(row)[:500])
+                k = next((x for x in row if "未平倉" in x and "淨" in x and "口" in x and "金額" not in x), None)
                 dk = col(row, "日期") or col(row, "Date")
-                if k:
-                    return row.get(dk, ""), to_num(row[k]), "期交所 OpenAPI"
-        log("期交所 OpenAPI 找不到外資臺股期貨欄位：" + str(rows[:1])[:300])
+                v = to_num(row[k]) if k else None
+                if isnum(v) and abs(v) < 300000:
+                    return row.get(dk, ""), v, "期交所 OpenAPI"
+                break
+        log("期交所 OpenAPI 外資期貨欄位對不上，改用 CSV")
     except Exception as e:
         log(f"期交所 OpenAPI 外資期貨: {e}")
     # 2) 期交所 CSV 下載
@@ -383,9 +385,12 @@ def fetch_foreign_futures():
                      "queryEndDate": f"{end:%Y/%m/%d}", "commodityId": "TXF"})
     who = col(df.columns, "身份") or col(df.columns, "身分")
     df = df[df[who].astype(str).str.contains("外資")]
-    k = col(df.columns, "未平倉", "淨額", "口數")
+    k = next(x for x in df.columns if "未平倉" in x and "淨" in x and "口" in x and "金額" not in x)
     last = df.iloc[-1] if str(df.iloc[0, 0]) < str(df.iloc[-1, 0]) else df.iloc[0]
-    return str(last.iloc[0]), to_num(last[k]), "期交所 futContractsDateDown"
+    v = to_num(last[k])
+    if not isnum(v) or abs(v) >= 300000:
+        raise ValueError(f"外資期貨口數不合理：{v}")
+    return str(last.iloc[0]), v, "期交所 futContractsDateDown"
 
 
 def fetch_foreign_spot():
@@ -451,7 +456,8 @@ def fetch_pcr():
         dk = col(rows[0], "Date") or col(rows[0], "日期")
         rows = sorted(rows, key=lambda r_: str(r_.get(dk, "")))
         row = rows[-1]
-        k = (col(row, "未平倉", "比率") or col(row, "OI", "Ratio") or col(row, "OpenInterest", "Ratio"))
+        log("期交所 P/C 欄位：" + str(row)[:400])
+        k = (col(row, "未平倉", "比率") or col(row, "OpenInterest", "Ratio") or col(row, "OI", "Ratio"))
         if k:
             return row.get(dk, ""), to_num(row[k]), "期交所 OpenAPI"
         log("PutCallRatio 欄位：" + str(row)[:300])
@@ -483,7 +489,7 @@ def c_fx():
     try:
         dxy = yhist("DX-Y.NYB")["Close"]
         twd = yhist("TWD=X")["Close"]
-        df = pd.concat([dxy, twd], axis=1, keys=["dxy", "twd"]).ffill().dropna()
+        df = pd.concat([dxy, twd], axis=1, keys=["dxy", "twd"], sort=True).ffill().dropna()
         chg = df.pct_change(20) * 100
         comb = 0.4 * chg["dxy"] + 0.6 * chg["twd"]
         v = float(comb.iloc[-1])
@@ -588,15 +594,20 @@ def backfill_valuation(cache, budget=45):
 
 def d_valuation():
     cache = load_cache("valuation.json")
-    try:
-        rows = http_get("https://openapi.twse.com.tw/v1/exchangeReport/BWIBBU_ALL").json()
-        j = {"fields": ["本益比", "股價淨值比"],
-             "data": [[r_.get("PEratio"), r_.get("PBratio")] for r_ in rows]}
-        v = parse_bwibbu(j)
+    # 最新一個交易日（和歷史回補同一個端點，口徑一致；盤中 12:30 會拿到前一交易日）
+    for d in recent_days(6):
+        if d.isoformat() in cache:
+            break
+        try:
+            v = parse_bwibbu(http_get(f"https://www.twse.com.tw/rwd/zh/afterTrading/BWIBBU_d?"
+                                      f"date={d:%Y%m%d}&selectType=ALL&response=json").json())
+        except Exception as e:
+            log(f"BWIBBU_d {d}: {e}")
+            v = None
+        time.sleep(1.5)
         if v:
-            cache[dt.datetime.now(TW_TZ).date().isoformat()] = v
-    except Exception as e:
-        log(f"BWIBBU_ALL: {e}")
+            cache[d.isoformat()] = v
+            break
     used = backfill_valuation(cache)
     save_cache("valuation.json", cache)
     log(f"估值歷史 {len(cache)} 筆（本次回補請求 {used} 次）")
@@ -607,7 +618,7 @@ def d_valuation():
     out = []
     for key, label, w in (("pb", "上市股價淨值比（中位數）", 0.7), ("pe", "上市本益比（中位數）", 0.3)):
         v = last.get(key)
-        p = pct_rank(ser[key].iloc[:-1], v, min_n=36)
+        p = pct_rank(ser[key].iloc[:-1], v, min_n=60)
         if p is None:
             if key == "pe" and isnum(v):  # 歷史不夠時暫用固定門檻
                 s = 1 if v <= 13 else -1 if v >= 18 else 0
@@ -616,7 +627,7 @@ def d_valuation():
                                f"{int(last['n'])} 檔", ser.index[-1], "證交所 BWIBBU", weight=w))
             else:
                 out.append(ind(key, "D", label, rnd(v, 2), "倍", None, None,
-                               f"10 年歷史回補中（{len(ser)}/36 筆以上才計分）",
+                               f"10 年歷史回補中（{len(ser)}/60 筆以上才計分）",
                                "", ser.index[-1], "證交所 BWIBBU", weight=w))
             continue
         s = 2 if p <= 10 else 1 if p <= 25 else -2 if p >= 95 else -1 if p >= 85 else 0
@@ -628,7 +639,13 @@ def d_valuation():
 
 # ─────────────────────────── 煞車與觀察 ───────────────────────────
 def fred(series_id):
-    txt = http_get(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={series_id}").text
+    url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={series_id}"
+    try:
+        txt = http_get(url, timeout=60).text
+    except Exception as e:
+        log(f"FRED {series_id} 第一次失敗，重試: {e}")
+        time.sleep(5)
+        txt = http_get(url, timeout=90).text
     df = pd.read_csv(StringIO(txt))
     df.columns = ["date", "v"]
     df["v"] = pd.to_numeric(df["v"], errors="coerce")
@@ -648,7 +665,20 @@ def brake_hy():
                 "rule": "20 日內急升 ≥1.5 個百分點 → 金融壓力仍在惡化，綠燈改為分批，避免接刀",
                 "note": f"20 日內上升 {jump:+.2f}", "source": "FRED BAMLH0A0HYM2"}
     except Exception as e:
-        log(f"[失敗] 信用利差: {e}")
+        log(f"信用利差 FRED 失敗，改用 HYG/IEF 備援: {e}")
+    try:
+        hyg, ief = yhist("HYG")["Close"], yhist("IEF")["Close"]
+        ratio = pd.concat([hyg, ief], axis=1, keys=["h", "i"], sort=True).ffill().dropna()
+        ratio = ratio["h"] / ratio["i"]
+        drop = (float(ratio.iloc[-1]) / float(ratio.iloc[-21:].max()) - 1) * 100
+        on = drop <= -4
+        return {"id": "hy", "label": "高收益債 vs 公債（HYG/IEF 備援）", "value": rnd(drop, 2), "unit": "%",
+                "pct": None, "on": on, "jump": None, "date": str(ratio.index[-1].date()),
+                "light": "red" if on else "green",
+                "rule": "FRED 抓不到時的備援：HYG/IEF 比值 20 日內跌 ≥4% 視同信用利差急升",
+                "note": f"距 20 日高點 {drop:+.2f}%", "source": "Yahoo HYG / IEF"}
+    except Exception as e:
+        log(f"[失敗] 信用利差備援: {e}")
         return {"id": "hy", "label": "美國高收益債信用利差", "value": None, "on": False,
                 "light": "na", "note": "抓取失敗", "rule": "", "date": ""}
 
