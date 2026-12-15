@@ -102,7 +102,36 @@ DASHBOARD_URL = "https://calibee1222-oss.github.io/lun_stock/"
 EMOJI = {"green": "🟢", "yellow": "🟡", "red": "🔴", "na": "⚪"}
 
 
+RUN_LOG = os.path.join(os.path.dirname(os.path.abspath(__file__)), "docs", "run_log.json")
+
+
+def slot_done():
+    """中午 / 晚上各跑一次就好（排程排了好幾個時間點防延遲）。回傳 (是否已跑過, 日期, 時段)"""
+    import json
+    now = decision.dt.datetime.now(decision.TW_TZ)
+    slot = "noon" if now.hour < 16 else "night"
+    day = now.date().isoformat()
+    try:
+        log = json.load(open(RUN_LOG, encoding="utf-8"))
+    except Exception:
+        log = {}
+    return slot in log.get(day, []), day, slot, log
+
+
+def mark_done(day, slot, log):
+    import json
+    log.setdefault(day, [])
+    if slot not in log[day]:
+        log[day].append(slot)
+    log = dict(sorted(log.items())[-30:])
+    json.dump(log, open(RUN_LOG, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
+
+
 def main():
+    done, day, slot, run_log = slot_done()
+    if done and os.environ.get("FORCE_RUN") != "true":
+        print(f"{day} {slot} 時段已經跑過，跳過這次排程。")
+        return
     # 1. 產生儀表板資料（docs/data.json），同時拿來寫信
     try:
         dash = build_dashboard.build()
@@ -127,7 +156,7 @@ def main():
         lines.append(f"  詳細：{decision.PAGE_URL}\n")
         report.append("\n".join(lines))
         hour = decision.dt.datetime.now(decision.TW_TZ).hour
-        if 11 <= hour < 14:
+        if 11 <= hour < 14 or os.environ.get("FORCE_RUN") == "true":
             decision.push_ntfy(dec)
     except Exception as e:
         print(f"決策引擎失敗: {e}")
@@ -177,6 +206,7 @@ def main():
     report.append(f"完整儀表板：{DASHBOARD_URL}\n🟢 建議加碼　🟡 正常定期定額　🔴 不加碼（定期定額照扣）")
     content = "\n".join(report)
     print(content)
+    mark_done(day, slot, run_log)
 
     # 取得環境變數發信
     user = os.environ.get("GMAIL_USER")

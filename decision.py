@@ -154,8 +154,37 @@ def yhist(ticker, period="10y"):
     if df.empty:
         raise ValueError(f"{ticker} 無資料")
     df.index = pd.to_datetime(df.index).tz_localize(None)
+    if ticker.endswith(".TW") or ticker == "^TWII":
+        df = patch_intraday(ticker, df)
     _YH[ticker] = df
     return df
+
+
+def patch_intraday(ticker, df):
+    """盤中 Yahoo 日線常常還沒有今天那根（或收盤是空值），用 5 分鐘線補上今天的即時 K 棒。"""
+    today = dt.datetime.now(TW_TZ).date()
+    if df.index[-1].date() >= today:
+        return df
+    try:
+        m = yf.download(ticker, period="1d", interval="5m", progress=False, auto_adjust=True)
+        if isinstance(m.columns, pd.MultiIndex):
+            m.columns = m.columns.get_level_values(0)
+        m = m.dropna(subset=["Close"])
+        if m.empty:
+            return df
+        idx = pd.to_datetime(m.index)
+        idx = idx.tz_convert("Asia/Taipei") if idx.tz is not None else idx
+        m = m[[t.date() == today for t in idx]]
+        if m.empty:
+            return df
+        row = pd.DataFrame({"Open": [float(m["Open"].iloc[0])], "High": [float(m["High"].max())],
+                            "Low": [float(m["Low"].min())], "Close": [float(m["Close"].iloc[-1])]},
+                           index=[pd.Timestamp(today)])
+        log(f"{ticker} 用盤中 5 分線補今天 K 棒（{idx[-1].strftime('%H:%M') if len(idx) else ''} 價 {row['Close'].iloc[0]:.2f}）")
+        return pd.concat([df[["Open", "High", "Low", "Close"]], row])
+    except Exception as e:
+        log(f"{ticker} 盤中補價失敗: {e}")
+        return df
 
 
 def rsi(close, n=14):
