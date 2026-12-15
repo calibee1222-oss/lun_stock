@@ -155,9 +155,7 @@ def main():
             lines.append("  🛑 煞車：信用利差急升，改為分批")
         lines.append(f"  詳細：{decision.PAGE_URL}\n")
         report.append("\n".join(lines))
-        hour = decision.dt.datetime.now(decision.TW_TZ).hour
-        if 11 <= hour < 14 or os.environ.get("FORCE_RUN") == "true":
-            decision.push_ntfy(dec)
+        decision.push_ntfy(dec, slot)
     except Exception as e:
         print(f"決策引擎失敗: {e}")
     any_touch = False

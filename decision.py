@@ -792,7 +792,7 @@ def decide(groups, touched480, brake_on):
             "total": round(total, 1), "reasons": reasons}
 
 
-def push_ntfy(data):
+def push_ntfy(data, slot="noon"):
     topic = os.environ.get("NTFY_TOPIC")
     if not topic:
         return
@@ -806,7 +806,8 @@ def push_ntfy(data):
         lines.append("🛑 煞車：信用利差急升，分批進場")
     try:
         requests.post("https://ntfy.sh/", timeout=20, json={
-            "topic": topic, "title": f"13:00 台股決策：{v['title']}",
+            "topic": topic, "title": (f"台股盤中決策：{v['title']}" if slot == "noon"
+                                       else f"晚間更新：{v['title']}（美股開盤前）"),
             "message": "\n".join(lines), "click": PAGE_URL,
             "tags": [{"green": "green_circle", "yellow": "yellow_circle", "red": "red_circle"}[v["light"]]]})
         log("ntfy 已推播")
@@ -887,5 +888,5 @@ if __name__ == "__main__":
     for g, x in d["groups"].items():
         print(f"  {g} {x['name']} {x['light_emoji']} {x['score']}（{x['n']}/{x['total']} 項有資料）")
     hour = dt.datetime.now(TW_TZ).hour
-    if os.environ.get("FORCE_PUSH") == "1" or 11 <= hour < 14:
-        push_ntfy(d)
+    if os.environ.get("FORCE_PUSH") == "1":
+        push_ntfy(d, "noon" if hour < 16 else "night")
