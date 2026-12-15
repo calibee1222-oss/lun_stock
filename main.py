@@ -109,7 +109,9 @@ def slot_done():
     """中午 / 晚上各跑一次就好（排程排了好幾個時間點防延遲）。回傳 (是否已跑過, 日期, 時段)"""
     import json
     now = decision.dt.datetime.now(decision.TW_TZ)
-    slot = "noon" if now.hour < 16 else "night"
+    hm = now.hour * 100 + now.minute
+    # 只有時間窗內才算數（推播＋寄信）；GitHub 排程延遲好幾小時跑到的，只默默更新網頁資料
+    slot = "noon" if 1100 <= hm < 1330 else "night" if 2030 <= hm < 2300 else "silent"
     day = now.date().isoformat()
     try:
         log = json.load(open(RUN_LOG, encoding="utf-8"))
@@ -129,7 +131,17 @@ def mark_done(day, slot, log):
 
 def main():
     done, day, slot, run_log = slot_done()
-    if done and os.environ.get("FORCE_RUN") != "true":
+    force = os.environ.get("FORCE_RUN") == "true"
+    if force and slot == "silent":
+        slot = "noon" if decision.dt.datetime.now(decision.TW_TZ).hour < 16 else "night"
+    if slot == "silent":
+        print("不在推播時間窗（11:00-13:30、20:30-23:00），只更新網頁資料。")
+        try:
+            decision.build()
+        except Exception as e:
+            print(f"決策引擎失敗: {e}")
+        return
+    if done and not force:
         print(f"{day} {slot} 時段已經跑過，跳過這次排程。")
         return
     # 1. 產生儀表板資料（docs/data.json），同時拿來寫信
