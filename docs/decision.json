@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17 18:54",
+ "updated": "2026-12-17 19:05",
  "target": "元大台灣50",
  "verdict": {
   "key": "yellow",
@@ -196,13 +196,13 @@
    "id": "fx",
    "group": "C",
    "label": "匯率因子（美元強弱）",
-   "value": 1.15,
+   "value": 1.19,
    "unit": "%",
-   "pct": 80.0,
+   "pct": 81.0,
    "score": 0,
    "light": "yellow",
    "rule": "DXY 與美元/台幣 20 日變化合併；台幣急貶（外資撤）扣分、急升加分",
-   "note": "DXY +2.2%、美元/台幣 +0.4%（33.08）",
+   "note": "DXY +2.3%、美元/台幣 +0.5%（33.08）",
    "date": "2026-12-17",
    "source": "Yahoo DX-Y.NYB / TWD=X",
    "scored": true,
@@ -3977,7 +3977,7 @@
   },
   {
    "date": "2026-12-17",
-   "time": "18:54",
+   "time": "19:05",
    "total": 15.2,
    "light": "yellow",
    "title": "定期定額",
