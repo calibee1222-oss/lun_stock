@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18 18:46",
+ "updated": "2026-12-18 18:51",
  "target": "元大台灣50",
  "verdict": {
   "key": "yellow",
@@ -164,15 +164,15 @@
    "id": "foreign",
    "group": "B",
    "label": "外資動向（昨日）",
-   "value": -104631.0,
+   "value": -101935.0,
    "unit": "口",
    "pct": null,
    "score": 0,
    "light": "yellow",
    "rule": "淨空單 >4.5 萬口『且』現貨賣超 >200 億才扣分",
-   "note": "期貨淨 -104,631 口；現貨 +208 億　空單大但現貨沒大賣，視為避險",
+   "note": "期貨淨 -101,935 口；現貨 +208 億　空單大但現貨沒大賣，視為避險",
    "date": "2026-12-18",
-   "source": "期交所 futContractsDateDown／證交所 BFI82U",
+   "source": "期交所 OpenAPI／證交所 BFI82U",
    "scored": true,
    "weight": 1.0
   },
@@ -2097,7 +2097,7 @@
     716.69,
     717.13,
     717.51,
-    717.9,
+    717.89,
     718.32,
     718.78,
     719.15,
@@ -3938,7 +3938,6 @@
   "red": -30
  },
  "log": [
-  "期交所 OpenAPI 外資期貨: HTTPSConnectionPool(host='openapi.taifex.com.tw', port=443): Read timed out. (read timeout=30)",
   "國發會自動抓取失敗，改用手動值: 403 Client Error: Forbidden for url: https://index.ndc.gov.tw/n/json/data/eco/indicators",
   "估值歷史 123 筆（本次回補請求 6 次）"
  ],
@@ -3989,7 +3988,7 @@
   },
   {
    "date": "2026-12-18",
-   "time": "18:46",
+   "time": "18:51",
    "total": 12.1,
    "light": "yellow",
    "title": "定期定額",
