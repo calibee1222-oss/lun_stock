@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18 18:40",
+ "updated": "2026-12-18 18:46",
  "target": "元大台灣50",
  "verdict": {
   "key": "yellow",
@@ -132,7 +132,7 @@
    "id": "vix",
    "group": "B",
    "label": "VIX 恐慌指數",
-   "value": 20.9,
+   "value": 20.8,
    "unit": "",
    "pct": 72.0,
    "score": 0,
@@ -164,15 +164,15 @@
    "id": "foreign",
    "group": "B",
    "label": "外資動向（昨日）",
-   "value": -101935.0,
+   "value": -104631.0,
    "unit": "口",
    "pct": null,
    "score": 0,
    "light": "yellow",
    "rule": "淨空單 >4.5 萬口『且』現貨賣超 >200 億才扣分",
-   "note": "期貨淨 -101,935 口；現貨 +208 億　空單大但現貨沒大賣，視為避險",
+   "note": "期貨淨 -104,631 口；現貨 +208 億　空單大但現貨沒大賣，視為避險",
    "date": "2026-12-18",
-   "source": "期交所 OpenAPI／證交所 BFI82U",
+   "source": "期交所 futContractsDateDown／證交所 BFI82U",
    "scored": true,
    "weight": 1.0
   },
@@ -196,7 +196,7 @@
    "id": "fx",
    "group": "C",
    "label": "匯率因子（美元強弱）",
-   "value": 1.05,
+   "value": 1.06,
    "unit": "%",
    "pct": 79.0,
    "score": 0,
@@ -324,7 +324,7 @@
    "id": "cnn",
    "group": "W",
    "label": "CNN 恐懼貪婪指數",
-   "value": 33.0,
+   "value": 31.0,
    "unit": "",
    "pct": null,
    "score": null,
@@ -3938,6 +3938,7 @@
   "red": -30
  },
  "log": [
+  "期交所 OpenAPI 外資期貨: HTTPSConnectionPool(host='openapi.taifex.com.tw', port=443): Read timed out. (read timeout=30)",
   "國發會自動抓取失敗，改用手動值: 403 Client Error: Forbidden for url: https://index.ndc.gov.tw/n/json/data/eco/indicators",
   "估值歷史 123 筆（本次回補請求 6 次）"
  ],
@@ -3988,7 +3989,7 @@
   },
   {
    "date": "2026-12-18",
-   "time": "18:40",
+   "time": "18:46",
    "total": 12.1,
    "light": "yellow",
    "title": "定期定額",
