@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18 18:28",
+ "updated": "2026-12-18 18:40",
  "target": "元大台灣50",
  "verdict": {
   "key": "yellow",
@@ -196,7 +196,7 @@
    "id": "fx",
    "group": "C",
    "label": "匯率因子（美元強弱）",
-   "value": 1.06,
+   "value": 1.05,
    "unit": "%",
    "pct": 79.0,
    "score": 0,
@@ -3988,7 +3988,7 @@
   },
   {
    "date": "2026-12-18",
-   "time": "18:28",
+   "time": "18:40",
    "total": 12.1,
    "light": "yellow",
    "title": "定期定額",
