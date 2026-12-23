@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23 19:23",
+ "updated": "2026-12-23 19:39",
  "target": "元大台灣50",
  "verdict": {
   "key": "yellow",
@@ -132,9 +132,9 @@
    "id": "vix",
    "group": "B",
    "label": "VIX 恐慌指數",
-   "value": 17.2,
+   "value": 17.3,
    "unit": "",
-   "pct": 50.0,
+   "pct": 51.0,
    "score": 0,
    "light": "yellow",
    "rule": "10 年百分位 ≥75 恐慌加碼、≤10 過度安心",
@@ -196,7 +196,7 @@
    "id": "fx",
    "group": "C",
    "label": "匯率因子（美元強弱）",
-   "value": 1.27,
+   "value": 1.28,
    "unit": "%",
    "pct": 82.0,
    "score": 0,
@@ -4032,7 +4032,7 @@
   },
   {
    "date": "2026-12-23",
-   "time": "19:23",
+   "time": "19:39",
    "total": 13.3,
    "light": "yellow",
    "title": "定期定額",
