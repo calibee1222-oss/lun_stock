@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23 19:54",
+ "updated": "2026-12-23 20:14",
  "target": "元大台灣50",
  "verdict": {
   "key": "yellow",
@@ -202,7 +202,7 @@
    "score": 0,
    "light": "yellow",
    "rule": "DXY 與美元/台幣 20 日變化合併；台幣急貶（外資撤）扣分、急升加分",
-   "note": "DXY +2.6%、美元/台幣 +0.4%（33.06）",
+   "note": "DXY +2.5%、美元/台幣 +0.4%（33.07）",
    "date": "2026-12-23",
    "source": "Yahoo DX-Y.NYB / TWD=X",
    "scored": true,
@@ -4032,7 +4032,7 @@
   },
   {
    "date": "2026-12-23",
-   "time": "19:54",
+   "time": "20:14",
    "total": 13.3,
    "light": "yellow",
    "title": "定期定額",
