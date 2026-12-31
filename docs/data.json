@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30 20:46",
+ "updated": "2026-12-31 20:31",
  "thresholds": {
   "drawdown": {
    "green": -10,
@@ -64,7 +64,7 @@
   "tw_pe": {
    "id": "tw_pe",
    "label": "台股本益比（中位數）",
-   "value": 14.9,
+   "value": 14.8,
    "unit": "倍",
    "light": "yellow",
    "detail": "<13 便宜；>18 偏貴",
@@ -73,7 +73,7 @@
   "us_pe": {
    "id": "us_pe",
    "label": "S&P 500 本益比",
-   "value": 22.3,
+   "value": 22.1,
    "unit": "倍",
    "light": "yellow",
    "detail": "<18 便宜；>25 偏貴",
@@ -82,7 +82,7 @@
   "vix": {
    "id": "vix",
    "label": "VIX 恐慌指數",
-   "value": 15.6,
+   "value": 17.8,
    "unit": "",
    "light": "yellow",
    "detail": "≥25 恐慌加碼；<15 市場過度樂觀",
@@ -100,10 +100,10 @@
   "usdtwd": {
    "id": "usdtwd",
    "label": "美元/台幣",
-   "value": 33.074,
+   "value": 33.108,
    "unit": "",
    "light": "red",
-   "detail": "一年均價 31.96（+3.5%）・台幣強時買美股較划算",
+   "detail": "一年均價 31.97（+3.6%）・台幣強時買美股較划算",
    "source": "Yahoo Finance TWD=X"
   }
  },
@@ -113,14 +113,14 @@
    "name": "台股大盤",
    "ticker": "^TWII",
    "market": "TW",
-   "price": 39075.91,
-   "date": "2026-12-30",
-   "change": 0.78,
+   "price": 38835.27,
+   "date": "2026-12-31",
+   "change": -0.62,
    "items": [
     {
      "id": "drawdown",
      "label": "距高點回撤",
-     "value": -21.6,
+     "value": -22.1,
      "unit": "%",
      "light": "green",
      "note": "中度加碼區",
@@ -129,15 +129,15 @@
     {
      "id": "bias240",
      "label": "年線乖離",
-     "value": -3.8,
+     "value": -4.5,
      "unit": "%",
      "light": "green",
-     "detail": "240MA 40,637.66"
+     "detail": "240MA 40,677.19"
     },
     {
      "id": "rsi",
      "label": "RSI(14)",
-     "value": 49.7,
+     "value": 48.6,
      "unit": "",
      "light": "yellow",
      "detail": "短線參考"
@@ -145,14 +145,13 @@
     {
      "id": "kd",
      "label": "KD",
-     "value": 72.5,
+     "value": 70.8,
      "unit": "",
      "light": "yellow",
-     "detail": "K 72.5 / D 66.3・短線參考"
+     "detail": "K 70.8 / D 67.8・短線參考"
     }
    ],
    "spark": [
-    45479.11,
     45734.41,
     45354.61,
     45380.52,
@@ -271,7 +270,8 @@
     38040.02,
     37870.34,
     38774.44,
-    39075.91
+    39075.91,
+    38835.27
    ],
    "macro": [
     "ndc",
@@ -287,14 +287,14 @@
    "name": "0050 ETF",
    "ticker": "0050.TW",
    "market": "TW",
-   "price": 91.5,
-   "date": "2026-12-30",
-   "change": 0.77,
+   "price": 90.9,
+   "date": "2026-12-31",
+   "change": -0.66,
    "items": [
     {
      "id": "drawdown",
      "label": "距高點回撤",
-     "value": -21.5,
+     "value": -22.0,
      "unit": "%",
      "light": "green",
      "note": "中度加碼區",
@@ -303,15 +303,15 @@
     {
      "id": "bias240",
      "label": "年線乖離",
-     "value": -2.6,
+     "value": -3.4,
      "unit": "%",
      "light": "green",
-     "detail": "240MA 93.98"
+     "detail": "240MA 94.08"
     },
     {
      "id": "rsi",
      "label": "RSI(14)",
-     "value": 49.4,
+     "value": 48.4,
      "unit": "",
      "light": "yellow",
      "detail": "短線參考"
@@ -319,14 +319,13 @@
     {
      "id": "kd",
      "label": "KD",
-     "value": 68.5,
+     "value": 66.3,
      "unit": "",
      "light": "yellow",
-     "detail": "K 68.5 / D 63.4・短線參考"
+     "detail": "K 66.3 / D 64.4・短線參考"
     }
    ],
    "spark": [
-    105.41,
     105.16,
     105.36,
     103.77,
@@ -445,7 +444,8 @@
     89.25,
     88.85,
     90.8,
-    91.5
+    91.5,
+    90.9
    ],
    "macro": [
     "ndc",
@@ -461,14 +461,14 @@
    "name": "費半 SOX",
    "ticker": "^SOX",
    "market": "US",
-   "price": 9634.8,
-   "date": "2026-12-29",
-   "change": -1.94,
+   "price": 9491.35,
+   "date": "2026-12-30",
+   "change": -1.49,
    "items": [
     {
      "id": "drawdown",
      "label": "距高點回撤",
-     "value": -34.2,
+     "value": -35.1,
      "unit": "%",
      "light": "green",
      "note": "大幅加碼區",
@@ -477,15 +477,15 @@
     {
      "id": "bias240",
      "label": "年線乖離",
-     "value": -9.0,
+     "value": -10.4,
      "unit": "%",
      "light": "green",
-     "detail": "240MA 10,583.20"
+     "detail": "240MA 10,590.09"
     },
     {
      "id": "rsi",
      "label": "RSI(14)",
-     "value": 49.4,
+     "value": 47.6,
      "unit": "",
      "light": "yellow",
      "detail": "短線參考"
@@ -493,14 +493,13 @@
     {
      "id": "kd",
      "label": "KD",
-     "value": 64.0,
+     "value": 45.7,
      "unit": "",
      "light": "yellow",
-     "detail": "K 64.0 / D 67.6・短線參考"
+     "detail": "K 45.7 / D 60.3・短線參考"
     }
    ],
    "spark": [
-    12967.16,
     12347.78,
     12661.93,
     12398.89,
@@ -619,7 +618,8 @@
     9831.27,
     9743.25,
     9825.07,
-    9634.8
+    9634.8,
+    9491.35
    ],
    "macro": [
     "us_pe",
@@ -636,14 +636,14 @@
    "name": "那斯達克100",
    "ticker": "^NDX",
    "market": "US",
-   "price": 27755.77,
-   "date": "2026-12-29",
-   "change": -0.6,
+   "price": 27555.18,
+   "date": "2026-12-30",
+   "change": -0.72,
    "items": [
     {
      "id": "drawdown",
      "label": "距高點回撤",
-     "value": -11.1,
+     "value": -11.8,
      "unit": "%",
      "light": "green",
      "note": "小幅加碼區",
@@ -652,15 +652,15 @@
     {
      "id": "bias240",
      "label": "年線乖離",
-     "value": -0.2,
+     "value": -0.9,
      "unit": "%",
      "light": "green",
-     "detail": "240MA 27,797.64"
+     "detail": "240MA 27,806.00"
     },
     {
      "id": "rsi",
      "label": "RSI(14)",
-     "value": 54.2,
+     "value": 52.2,
      "unit": "",
      "light": "yellow",
      "detail": "短線參考"
@@ -668,14 +668,13 @@
     {
      "id": "kd",
      "label": "KD",
-     "value": 86.7,
+     "value": 77.8,
      "unit": "",
-     "light": "red",
-     "detail": "K 86.7 / D 81.4・短線參考"
+     "light": "yellow",
+     "detail": "K 77.8 / D 80.2・短線參考"
     }
    ],
    "spark": [
-    29825.11,
     29264.1,
     29586.29,
     29502.6,
@@ -794,7 +793,8 @@
     27865.04,
     28003.51,
     27924.63,
-    27755.77
+    27755.77,
+    27555.18
    ],
    "macro": [
     "us_pe",
@@ -802,7 +802,7 @@
     "vix",
     "usdtwd"
    ],
-   "score": -1,
+   "score": 0,
    "light": "yellow",
    "verdict": "正常定期定額"
   },
@@ -811,14 +811,14 @@
    "name": "標普 SPY",
    "ticker": "SPY",
    "market": "US",
-   "price": 736.27,
-   "date": "2026-12-29",
-   "change": -0.31,
+   "price": 729.61,
+   "date": "2026-12-30",
+   "change": -0.9,
    "items": [
     {
      "id": "drawdown",
      "label": "距高點回撤",
-     "value": -5.2,
+     "value": -6.0,
      "unit": "%",
      "light": "yellow",
      "note": "小回檔",
@@ -827,15 +827,15 @@
     {
      "id": "bias240",
      "label": "年線乖離",
-     "value": 1.6,
+     "value": 0.7,
      "unit": "%",
      "light": "yellow",
-     "detail": "240MA 724.38"
+     "detail": "240MA 724.57"
     },
     {
      "id": "rsi",
      "label": "RSI(14)",
-     "value": 55.3,
+     "value": 51.5,
      "unit": "",
      "light": "yellow",
      "detail": "短線參考"
@@ -843,14 +843,13 @@
     {
      "id": "kd",
      "label": "KD",
-     "value": 91.9,
+     "value": 85.0,
      "unit": "",
      "light": "red",
-     "detail": "K 91.9 / D 83.9・短線參考"
+     "detail": "K 85.0 / D 84.3・短線參考"
     }
    ],
    "spark": [
-    750.63,
     744.89,
     747.53,
     750.49,
@@ -969,7 +968,8 @@
     734.44,
     740.23,
     738.58,
-    736.27
+    736.27,
+    729.61
    ],
    "macro": [
     "us_pe",
